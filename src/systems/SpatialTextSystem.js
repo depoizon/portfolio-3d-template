@@ -1,0 +1,2 @@
+import{Text}from'troika-three-text';
+export function spatialText(text,{size=.55,color=0xf5fbff,maxWidth=8,anchorX='center',anchorY='middle'}={}){const mesh=new Text();mesh.text=text;mesh.fontSize=size;mesh.color=color;mesh.maxWidth=maxWidth;mesh.anchorX=anchorX;mesh.anchorY=anchorY;mesh.textAlign=anchorX==='center'?'center':'left';mesh.letterSpacing=.06;mesh.outlineWidth='.006em';mesh.outlineColor=0x001622;mesh.material.depthWrite=false;mesh.sync();return mesh}

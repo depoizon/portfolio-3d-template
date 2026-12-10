@@ -1,0 +1,2 @@
+export const qualityProfiles={ultra:{dpr:1.75,particles:1800,shadows:true,shadowSize:1024},balanced:{dpr:1.35,particles:1000,shadows:true,shadowSize:512},mobile:{dpr:1,particles:450,shadows:false,shadowSize:256}};
+export function selectQuality(){const mobile=matchMedia('(max-width: 760px)').matches||navigator.hardwareConcurrency<=4;if(mobile)return qualityProfiles.mobile;if(devicePixelRatio>1.5&&navigator.hardwareConcurrency>=8)return qualityProfiles.ultra;return qualityProfiles.balanced}

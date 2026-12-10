@@ -1,0 +1,21 @@
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+const canvas=document.querySelector('canvas');
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(46,1,.1,30);
+camera.position.set(3,2,4);
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+renderer.setClearColor(0x081626);
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+scene.add(new THREE.Mesh(new THREE.TorusKnotGeometry(.75,.21,120,16),new THREE.MeshStandardMaterial({color:0x42d2bc,roughness:.32})));
+scene.add(new THREE.HemisphereLight(0xc6f0f4,0x40344d,2.4));
+const light=new THREE.DirectionalLight(0xffffff,2);
+light.position.set(3,4,2);
+scene.add(light);
+const draw=()=>renderer.render(scene,camera);
+new OrbitControls(camera,canvas).addEventListener('change',draw);
+new ResizeObserver(()=>{
+ const {width,height}=canvas.getBoundingClientRect();
+ if(!width||!height)return;
+ renderer.setSize(width,height,false);camera.aspect=width/height;camera.updateProjectionMatrix();draw();
+}).observe(canvas);
